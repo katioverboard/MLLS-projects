@@ -1,0 +1,6 @@
+################
+## Usage of LLMs
+################
+
+For this present project ChatGPT-6 was used for understanding concepts and debugging code.
+All words, decisions and predictions are my own.
