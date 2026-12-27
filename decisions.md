@@ -24,3 +24,40 @@ Despite the similarities, the calculated gap was around 8 weeks, which is larger
 Therefore, finding similarities between gene expression profiles does not help in predicting a similar GA.
 
 The GA gap between different women was smaller in women-splits (8.25 weeks) than in sample-splits (9.23). This indicates that splitting the data set by women may improve GA prediction.
+
+## A2.3 Where selection happens
+> If you filter or select genes, compare doing it once on all
+training data with doing it inside each fold. Report how much the first approach inflates your
+results.
+
+Selecting genes once on all training data gave a lower MAE than selecting them inside each fold in all six combinations.
+The inflation ranged from 0.06 to 0.32 weeks and was largest for ridge regression with 5000 genes (MAE 5.54 outside vs. 5.86 inside).
+This happened because the GA of test samples influenced which genes will be selected (data leakage).
+To avoid this, we therefore select genes inside each fold.
+
+## A2.4 Validation protocol
+>Commit a half-page validation protocol: how you split, which metric
+you report, and how you tune hyperparameters (nested, inside the training folds). From here on,
+everything follows it.
+
+Split:
+All splits are by woman (woman_id).
+All samples of one woman are in the same fold, because the model is meant to predict GA for women it has never seen.
+We use 5-fold GroupKFold (shuffle=True, random_state=42) as the outer loop.
+
+Metric:
+Our primary metric is RMSE in weeks, which penalises large errors more strongly.
+We also report MAE, as it is easy to interpret. Both are reported as the mean and standard deviation over the outer folds.
+Every model is compared with a dummy regressor that predicts the mean GA.
+
+Hyperparameter tuning:
+We use nested cross-validation.
+Within each outer training set, an inner 5-fold GroupKFold selects the hyperparameters (e.g. ridge alpha, number of neighbours, number of genes) by lowest RMSE.
+The model is then refitted on the whole outer training set and evaluated once on the outer test fold.
+
+Preprocessing:
+Every step that learns from the data (scaling, gene selection) is part of the pipeline and fitted on training folds only.
+Removing the AFFX control probes uses no GA information and is done beforehand.
+
+Test data:
+The unlabelled test set will only be used for the final prediction.
