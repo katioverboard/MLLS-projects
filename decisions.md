@@ -76,7 +76,7 @@ linear, able to handle correlated genes and controls overfitting.
 Parameters:
 `select__k`, number of genes (500, 1000, 5000, "all"), in the first run ridge selected k=5000 in all outer folds, which was the smallest value in the grid (either 5000 or "all").
 Therefore, we extended the grid to fine-tune selection.
-`model__alpha`, strength of penalty (1000, 10000, 30000, 100000), the earlier best alpha value (3000) was calculated using all samples, so we included multiple values again for fine-tuning within the grids.
+`model__alpha`, strength of penalty (1000, 10000, 30000, 100000), the earlier best alpha value (30000) was calculated using all samples, so we included multiple values again for fine-tuning within the folds.
 
 *ElasticNet*:
 linear, like ridge, but includes Lasso regulation (l1 ratio).
@@ -117,3 +117,6 @@ Parameters:
 `select__k`, number of genes (500, 5000), smaller and larger gene sets.
 `min_samples_leaf`, miniumum number of samples in a leaf (1, 5), larger values reduce overfitting
 `n_estimators = 200` and `max_features = 'sqrt'` were kept at default to limit runtime.
+
+The number of selected genes (`select__k`) was treated as a hyperparameter and tuned separately for each model, as models differ in how sensitive they are to noise.
+To limit runtime, computational-heavy models like ElasticNet, Lasso, SVR and random forests were limited to two different gene sets.
