@@ -47,6 +47,18 @@ While control samples are the most prominent in the data set (162), only 34 wome
 Although it is very unlikely to get splits with a majority of early preeclampsia patients, the test data might overproportionally include individuals from the control group.
 This will result in unreliable predictions, as the training data from non-control groups skews the model.
 
+## A3.2 20-gene panel
+>Build the best model that uses at most 20 genes, as if for a cheap PCR
+test. Report how much accuracy you lose compared with your full model, and how stable the
+chosen genes are when you resample the training data.
+
+### Prediction:
+Because ElasticNet and Ridge performed the best in A3.1, we tested them for their ability to predict GA from a small gene subset.
+We predict that ElasticNet performs better in this test, because its L1 ratio is an additional hyperparameter that ridge lacks. 
+This allows for more fine-tuning for both gene selection panels.
+Further, the first panel selects gene that correlates with GA the most. Those genes may be very similar to each other and may carry irrelevant information.
+ElasticNet allows shrinkage of coefficients to zero, which may remove such redundant genes.
+
 ## Citations:
 (1) Cathey AL, Watkins DJ, Rosario ZY, Vega CMV, Mukherjee B, O’Neill MS, Loch-Caruso R, Alshawabkeh AN, Cordero JF and Meeker JD (2021) Gestational Hormone Concentrations Are Associated With Timing of Delivery in a Fetal Sex-Dependent Manner. Front. Endocrinol. 12:742145. doi: 10.3389/fendo.2021.742145
 

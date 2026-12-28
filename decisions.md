@@ -120,3 +120,13 @@ Parameters:
 
 The number of selected genes (`select__k`) was treated as a hyperparameter and tuned separately for each model, as models differ in how sensitive they are to noise.
 To limit runtime, computational-heavy models like ElasticNet, Lasso, SVR and random forests were limited to two different gene sets.
+
+## A3.2 20-gene panel
+>Build the best model that uses at most 20 genes, as if for a cheap PCR
+test. Report how much accuracy you lose compared with your full model, and how stable the
+chosen genes are when you resample the training data.
+
+Because ElasticNet and Ridge performed the best in previous test, we selected those models for the 20-gene panel.
+We reduced alpha values in the grid (ElasticNet: 0.1, 0.5, 1, 2; Ridge: 1, 10, 100), as we are working with a much smaller subset than in A3.1.
+During the first run, the chosen ElasticNet alpha in 4/5 folds was 0.5, which is why we extended the grid to include higher values. 
+We also fine-tuned Ridge alphas for gene expression (100, 1000, 10000, 30000) again to avoid data leakage.
