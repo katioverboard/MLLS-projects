@@ -72,6 +72,18 @@ To correct this, we estimate the compression of predictions within each training
 By doing so, predictions should get closer to their actual values.
 However, this also increases the noise of residuals, leading to a higher RMSE and less accurate GA near the average.
 
+## A4.2 Do complicated pregnancies look older?
+>At matched GA, compare residuals for normal pregnancies, preterm birth and preeclampsia.
+Say which test you used and what it shows.
+
+### Prediction:
+As seen as in A1.2, the highest sampled GA was found in the control group (max 40.3 weeks).
+The control group also showed the highest average GA (28 weeks), followed by PPROM (25.1), sPTD (24.4) and lastly early preeclampsia (~23).
+While it is to be expected that individuals with premature pregnancies do not reach higher GA, other pregnancy complications also showed on average lower GA age in comparison to regular pregnancies.
+
+It would therefore be expected that our model rather underestimates the GA of pregnancies with complications.
+However, complicated pregnancies may exhibit a special gene expression profile, which might correspond with (control) pregnancies of later stages. 
+If that is the case, the model may overestimate the GA of non-control pregnancies.
 
 ## Citations:
 (1) Cathey AL, Watkins DJ, Rosario ZY, Vega CMV, Mukherjee B, O’Neill MS, Loch-Caruso R, Alshawabkeh AN, Cordero JF and Meeker JD (2021) Gestational Hormone Concentrations Are Associated With Timing of Delivery in a Fetal Sex-Dependent Manner. Front. Endocrinol. 12:742145. doi: 10.3389/fendo.2021.742145
