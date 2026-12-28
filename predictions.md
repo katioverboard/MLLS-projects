@@ -22,7 +22,7 @@ If the model is based on GA, would it learn to predict the pregnancy status, rat
 For instance, the median GA in Control pregnancies was higher in those with Pre eclampsia (29.1 and 23.65, respectively).
 Would the model therefore predict samples with higher GA to have similar gene expression profiles to those in the trained Control group? 
 
-At the moment, I believe that by basing the model on the variance of individual women, more variety will be explained.
+At the moment, we believe that by basing the model on the variance of individual women, more variety will be explained.
 Since no adjustment for different lifestyles is possible, this model might capture the biological variance better, than one based on GA.  
 
 ## A2.1 Split by sample or woman?
@@ -58,6 +58,20 @@ We predict that ElasticNet performs better in this test, because its L1 ratio is
 This allows for more fine-tuning for both gene selection panels.
 Further, the first panel selects gene that correlates with GA the most. Those genes may be very similar to each other and may carry irrelevant information.
 ElasticNet allows shrinkage of coefficients to zero, which may remove such redundant genes.
+
+## A4.1 Residuals across time
+>Residuals across time. Plot residuals against true GA. Describe the pattern, explain why
+it appears, and test one way to correct it inside your protocol.
+
+### Prediction:
+Our tests have shown that gene expression only partly correlates with GA. 
+As such, we expect residuals to be over- and underestimated for early and late GA, respectively.
+If the model is uncertain, its prediction range towards the average GA, leading to higher errors at the beginning and end of pregnancy.
+
+To correct this, we estimate the compression of predictions within each training set.
+By doing so, predictions should get closer to their actual values.
+However, this also increases the noise of residuals, leading to a higher RMSE and less accurate GA near the average.
+
 
 ## Citations:
 (1) Cathey AL, Watkins DJ, Rosario ZY, Vega CMV, Mukherjee B, O’Neill MS, Loch-Caruso R, Alshawabkeh AN, Cordero JF and Meeker JD (2021) Gestational Hormone Concentrations Are Associated With Timing of Delivery in a Fetal Sex-Dependent Manner. Front. Endocrinol. 12:742145. doi: 10.3389/fendo.2021.742145
