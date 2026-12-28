@@ -130,3 +130,14 @@ Because ElasticNet and Ridge performed the best in previous test, we selected th
 We reduced alpha values in the grid (ElasticNet: 0.1, 0.5, 1, 2; Ridge: 1, 10, 100), as we are working with a much smaller subset than in A3.1.
 During the first run, the chosen ElasticNet alpha in 4/5 folds was 0.5, which is why we extended the grid to include higher values. 
 We also fine-tuned Ridge alphas for gene expression (100, 1000, 10000, 30000) again to avoid data leakage.
+
+## A4.2 Do complicated pregnancies look older?
+>At matched GA, compare residuals for normal pregnancies, preterm birth and preeclampsia.
+Say which test you used and what it shows.
+
+Because residuals depend on GA (slope 0.58, see A4.1), we only use a GA range that is covered by all groups.
+Dependent values (multiple samples from the same woman) violate assumptions for linear regression, which is why we used a Kruskal-Wallis test for comparison for all groups,
+followed by Mann-Whitney to investigate potential differences between control and non-control groups.
+
+In this analysis we conduct 3 comparisons: each complication group is compared against controls.
+To account for multiple testing, we compared corrections methods from Benjamini-Hochberg and Bonferroni.
