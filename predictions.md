@@ -85,6 +85,24 @@ It would therefore be expected that our model rather underestimates the GA of pr
 However, complicated pregnancies may exhibit a special gene expression profile, which might correspond with (control) pregnancies of later stages. 
 If that is the case, the model may overestimate the GA of non-control pregnancies.
 
+## A4.3 Personalise with one known date.
+>Suppose the clinic knows the true GA at a woman’s first visit, from a dating scan. Design a way to use it to correct her later predictions, and an
+evaluation that cannot leak. Report the gain on later visits.
+
+offset = true GA - predicted GA
+correction = predicted GA + w * offset
+
+Personalisation calculates one individual's offset using the model's prediction for the first visit, substracted by the actual GA from the first visit.
+This offset will then be used for the same woman to correct the prediction for subsequent visits.
+The correction weight `w` is then used to determine how much of the offset will be applied to the predicted GA.
+
+We believe that this personalised correction helps predicting the GA for earlier and later stages of pregnancy more accurately.
+As seen as in A4.1, the model under- and overestimates the GA at such stages. General correction evened this trend among residuals out, but also increased noise.
+Because we are using a personalised correction term, the noise should not be as much amplified as using a general correction.
+
+Moreover,the results in A4.2 showed that sPTD and PPROM pregnancies looked older than control ones, after adjustment for GA.
+The model might benefit from the correction term in such cases.
+
 ## Citations:
 (1) Cathey AL, Watkins DJ, Rosario ZY, Vega CMV, Mukherjee B, O’Neill MS, Loch-Caruso R, Alshawabkeh AN, Cordero JF and Meeker JD (2021) Gestational Hormone Concentrations Are Associated With Timing of Delivery in a Fetal Sex-Dependent Manner. Front. Endocrinol. 12:742145. doi: 10.3389/fendo.2021.742145
 
